@@ -7,6 +7,10 @@ export async function signup(req, res) {
     if (await User.exists({ email })) {
         return res.status(400).json({ message: 'Email already exists' });
     }
+
+    if (!password) {
+        return res.status(400).json({ message: 'Password is required' });
+    }
     const passwordHash = await bcrypt.hash(password, 10);
     const user = new User.create({ name, email, password: passwordHash });
 
