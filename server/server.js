@@ -4,7 +4,8 @@ import cookieParser from 'cookie-parser';
 import "dotenv/config";
 import { errorHandler } from "./data/assets.js";
 import { connectDB } from "./config/db.js";
-
+import botRouter from './routers/botRouters.js';
+import authRouter from "./routers/authRouters.js"
 const app = express();
 
 app.use(cors({
@@ -17,6 +18,7 @@ app.use(express.json())
 
 app.get("/", (_req, res) => res.send("Server is Live!"));
 app.use("/api/auth", authRouter);
+app.use("/api/bot", botRouter);
 
 app.use(errorHandler);
 
