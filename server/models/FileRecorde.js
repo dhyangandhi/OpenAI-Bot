@@ -6,7 +6,7 @@ const fileRecordeSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true 
 
     },
-    TaskId: 
+    taskId: 
     { 
         type: mongoose.Schema.Types.ObjectId, ref: "Task", default: null, index: true 
     },
@@ -44,4 +44,4 @@ const fileRecordeSchema = new mongoose.Schema({
 
 fileRecordeSchema.index({ userId: 1, createdAt: -1 });
 
-export const fileRecorde = mongoose.model("fileRecorde", fileRecordeSchema);
+export const FileRecord = mongoose.model("FileRecord", fileRecordeSchema);
