@@ -19,7 +19,7 @@ app.use(cookieParser())
 app.use(express.json())
 
 app.get("/", (_req, res) => res.send("Server is Live!"));
-app.use("/api/auth", authRouter);
+    app.use("/api/auth", authRouter);
 app.use("/api/bot", botRouter);
 app.use("/api/files", fileRouter);
 
