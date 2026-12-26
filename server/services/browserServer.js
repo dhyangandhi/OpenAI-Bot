@@ -28,7 +28,7 @@ export async function performBrowserbaseSearch({ query, maxResults = 5 } = {}) {
     };
 }
 
-export async function createBrowserbaseSession() {
+export async function createBrowserSession() {
     const { apiKey, bb } = getBrowserbaseClient();
     const projectId = process.env.BROWSERBASE_PROJECT_ID;
     let browser = null;
